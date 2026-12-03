@@ -1,4 +1,4 @@
-from types import SimpleNamespace;
+from dataclasses import dataclass;
 import classes;
 
 truth = [
@@ -24,14 +24,14 @@ def validate(Pok1, Pok2, MoveNumber):
     if(Pok1.moves[MoveNumber - 1].type.value >= len(truth)):
         raise ValueError("Invalid move type passed");
 
+@dataclass
+class MoveBuffer:
+    Attacker: classes.Pokemon = None;
+    Defender: classes.Pokemon = None;
+    Move: classes.Move = None;
+    HitDmg: int = 0;
+    Effectiveness: float = 0;
 
-MoveBuffer = SimpleNamespace(
-    Attacker: classes.Pokemon = None,
-    Defender: classes.Pokemon = None,
-    Move: classes.Move = None,
-    HitDmg: int = 0,
-    Effectiveness: float = 0
-);
 #pass (for now)
 def log_move(Attacking, Defending, Move):
     pass;
