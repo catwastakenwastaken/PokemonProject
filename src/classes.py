@@ -39,6 +39,7 @@ class Category(Enum):
 
 class Stats:
     HP: int = None;
+    CURRHP: int = None;
     ATK: int = None;
     DEF: int = None;
     SPATK: int = None;
@@ -47,6 +48,7 @@ class Stats:
     def __init__(self, name, tup):
         base = stats[name];
         self.HP = base[0] + tup[0];
+        self.CURRHP = self.HP;
         self.ATK = base[1] + tup[1];
         self.DEF = base[2] + tup[2];
         self.SPATK = base[3] + tup[3];

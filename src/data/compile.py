@@ -59,3 +59,11 @@ data = {
 
 with open("./data/pokemon.pkl", "wb") as f:
     pickle.dump(data, f);
+
+TeamA = [Charizard, Charizard, Charizard, Charizard];
+TeamB = [Venusaur, Venusaur, Venusaur, Venusaur];
+
+with open("./data/teamA.pkl", "wb") as f:
+    pickle.dump(TeamA, f);
+with open("./data/teamB.pkl", "wb") as f:
+    pickle.dump(TeamB, f);
