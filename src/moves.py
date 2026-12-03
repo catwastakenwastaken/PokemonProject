@@ -25,7 +25,13 @@ def validate(Pok1, Pok2, MoveNumber):
         raise ValueError("Invalid move type passed");
 
 
-MoveBuffer = SimpleNamespace();
+MoveBuffer = SimpleNamespace(
+    Attacker: classes.Pokemon = None,
+    Defender: classes.Pokemon = None,
+    Move: classes.Move = None,
+    HitDmg: int = 0,
+    Effectiveness: float = 0
+);
 #pass (for now)
 def log_move(Attacking, Defending, Move):
     pass;
