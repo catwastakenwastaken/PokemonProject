@@ -1,19 +1,7 @@
+import classes;
 import struct
 import pickle # placeholder
 from enum import Enum, auto;
-
-stats = {
-    "Venusaur": (80, 82, 83, 100, 100, 80),
-    "Charizard": (78, 84, 78, 109, 85, 100),
-    "Blastoise": (79, 83, 100, 85, 105, 78),
-    "Pikachu": (70, 90, 65, 95, 68, 98),
-    "Nidoking": (81, 92, 77, 85, 75, 85),
-    "Machamp": (90, 130, 80, 65, 85, 55),
-    "Gengar": (60, 65, 60, 130, 75, 110),
-    "Snorlax": (160, 110, 65, 65, 110, 30),
-    "Mewtwo": (84, 88, 72, 118, 72, 104),
-}
-
 #temp
 
 class Type(Enum):
@@ -47,7 +35,7 @@ class Stats:
     SPD: int = None;
     def __init__(self, name, tup):
         base = stats[name];
-        self.HP = base[0] + tup[0];
+        self.HP = base[0] * 4 + tup[0];
         self.CURRHP = self.HP;
         self.ATK = base[1] + tup[1];
         self.DEF = base[2] + tup[2];
@@ -68,6 +56,8 @@ class Move:
         self.type = _type;
         self.power = power;
         self.cat = cat;
+
+from truths import Pokemon as stats;
 
 class Pokemon:
     name: str = None;
