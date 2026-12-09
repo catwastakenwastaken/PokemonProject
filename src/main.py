@@ -3,74 +3,7 @@ from String import String;
 import Battle;
 import FileIO;
 #moves.turn(char, venu, 1);
-TeamA, TeamB = None, None;
-LastAPath, LastBPath = None, None;
-while(1):
-    try:
-        match(val):
-            case "1":
-                if(TeamA is not None):
-                    print("Team A already loaded into memory; update? (y/\033[1;3;4;38;2;0;175;0mn\033[0m)");
-                    dec = input("\r\n>> ").lower();
-                    match(dec):
-                        case "y":
-                            print("Reloading Team A");
-                        case "n":
-                            continue;
-                        case _:
-                            continue;
-                print("Load Team A");
-                val = input(f"Please put the file path of the team A file to load {f'(\"{LastAPath}\")' if LastAPath is not None else ''}: ");
-                MenuBuffer += "Menu >> Loaded team A\n";
-                with open(val if val else LastAPath, "rb") as f:
-                    TeamA = pickle.load(f);
-                LastAPath = val if val else LastAPath;
-                Terminal.clear();
-            case "2":
-                if(TeamB is not None):
-                    print("Team B already loaded into memory; update? (y/\033[1;3;4;38;2;0;175;0mn\033[0m)");
-                    dec = input("\r\n>> ").lower();
-                    match(dec):
-                        case "y":
-                            print("Reloading Team B");
-                        case "n":
-                            continue;
-                        case _:
-                            continue;
-                print("Load Team B");
-                val = input(f"Please put the file path of the team B file to load {f'(\"{LastBPath}\")' if LastBPath is not None else ''}: ");
-                MenuBuffer += "Menu >> Loaded team B\n";
-
-                with open(val if val else LastBPath , "rb") as f:
-                    TeamB = pickle.load(f);
-                LastBPath = val if val else LastBPath;
-                Terminal.clear();
-            case "3":
-                print("Start Battle");
-                if(TeamA is None or TeamB is None):
-                    print("load teams before continuing thanks");
-                    continue;
-                for _, Pokemon in enumerate(TeamA):
-                    print(f"Team A Pokemon: {Pokemon.name} | HP: {Pokemon.stats.CURRHP}/{Pokemon.stats.HP}");
-                for _, Pokemon in enumerate(TeamB):
-                    print(f"Team B Pokemon: {Pokemon.name} | HP: {Pokemon.stats.CURRHP}/{Pokemon.stats.HP}");
-                i = 5;
-                while(i > 0):
-                    print(f"\rGoing back to main menu in {i} seconds...", end="", flush=True);
-                    time.sleep(1);
-                    print(".", end="", flush=True);
-                    i -= 1;
-                Terminal.clear();
-            case "4":
-                print("Exit");
-                Terminal.clear();
-                break;
-            case _:
-                print(f"Invalid input: {val}");
-    except Exception as e:
-        print(f"Error: {e}");
-        break;
-
+## just commmented out some dead code here because i forgot to delete it
 BattleOver: bool = False;
 
 TeamA = None;
