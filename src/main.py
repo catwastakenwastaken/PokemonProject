@@ -4,6 +4,7 @@ import classes
 import pickle
 import moves;
 import Terminal;
+from Terminal import pline, cline;
 import time;
 
 with open("./data/pokemon.pkl", "rb") as f:
@@ -17,10 +18,21 @@ TeamA, TeamB = None, None;
 LastAPath, LastBPath = None, None;
 MenuBuffer = "";
 while(1):
+    print(Terminal.size());
     Terminal.clear();
     print(MenuBuffer);
     Terminal.prompt_options(4, ["Load Team A", "Load Team B", "Start Battle", "Exit"]);
-    val = input();
+    val = None;
+    while(1):
+        val = Terminal.interact("Please select an option (# or type \"exit\" to exit):", lambda input: None);
+        print(val);
+        if(val is not None):
+            break;
+        else:
+            pline(-2, ">>! Invalid input")
+            pline(-1, ">>  ");
+            cline(-1);
+            cline(-2);
     try:
         match(val):
             case "1":

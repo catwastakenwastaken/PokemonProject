@@ -1,7 +1,7 @@
 from enum import IntFlag, auto;
 
 class Style(IntFlag):
-    NONE = 0;
+    NULL = 0;
     BOLD = auto();
     ITALIC = auto();
     UNDERLINE = auto();
@@ -14,46 +14,133 @@ lookup = {
     Style.UNDERLINE: "4",
     Style.STRIKETHROUGH: "9",
     Style.COLORED: "38;2"
-}
+};
 
-def class_helper(style: int = None, color: (int, int, int) = None):
-    if(style is None or (color is None and style & Style.COLORED)):
-        return;
-    r, g, b = color if color is not None else (255, 255, 255);
-    if(not isinstance(style, Style) or not isinstance(style, int)):
-        raise TypeError(f"Expected an integer, got {type(style).__name__}");
+ANSI = {
+    "Stub1": "\033[",
+    "Stub2": "\033[0m"
+};
 
-    composite = Style(style);
-    stylestr = ";".join([lookup[s] for s in Style if s in composite]);
-    return f"\033[{stylestr}{f";{r};{g};{b}" if composite & Style.COLORED else ""}m";
+def format_ansi(*args):
+    return "".join(str(a) for a in args) + ANSI["Stub2"];
 
 class String:
     def __init__(self):
         raise TypeError("Cannot instantiate directly; use factory .new() or .from_string() method(s)");
     
-    #classmethod
+    @staticmethod
+    def closure():
+        lsColor = None;
+        lsStyle = None;
+
+        def __style_constructor(New, *args, **kwargs,):
+            nonlocal lsColor, lsStyle;
+            clflag = True;
+            if(New is None and lsStyle is None):
+                raise ValueError("__style_constructor: no provided style");
+            elif(not isinstance(New, Style) and not isinstance(lsStyle, Style)
+                and type(New) is not int):
+                raise TypeError("__style_constructor: incorrect style format");
+            
+            _Style = New if New is not None else lsStyle;
+            
+            if(kwargs.get("Color") is not None or (len(args) > 0 and args[0] is not None)):
+                r, g, b = kwargs.get("Color") if len(kwargs) > 0 else args[0];
+            elif(lsColor is not None):
+                r, g, b = lsColor;
+            else:
+                clflag = False;
+            
+            FlagTree = Style(_Style);
+            Proto = ";".join([lookup[s] for s in Style if s in FlagTree]);
+
+            lsColor = (r, g, b);
+            lsStyle = _Style;
+
+            if(clflag):
+                return ANSI["Stub1"] + f"{Proto};{r};{g};{b}m";
+            else:
+                return ANSI["Stub1"] + f"{Proto}m";
+        
+        return __style_constructor;
+
+    _style_constructor = None;
+    
+    @classmethod
     def from_string(cls, _val: str = ""):
         if not isinstance(_val, str):
             raise TypeError(f"Expected a string, got {type(_val).__name__}");
-        instance = object.__new__(cls);
-        instance.val = _val;
-        return instance;
-
-    @classmethod
-    def new(cls, _val: str = "", style: int | IntFlag = None, color: (int, int, int) | None = (255, 255, 255)):
-        if not isinstance(_val, str):
-            raise TypeError(f"Expected a string, got {type(_val).__name__}");
-        if(color and not style & Style.COLORED):
-            print("Color specified, but Style does not include COLORED; instantiating with (255, 255, 255)");
-        instance = object.__new__(cls);
-        instance.__val = _val;
-        instance.style = class_helper(style, color);
-        instance.value = f"{instance.style}{instance.__val}\033[0m" if instance.style is not None else instance.__val;
-        return instance;
-    def to_color(cls, color: (int, int, int) = (255, 255, 255)):
-        r, g, b = color;
-        cls.style = cls.style.split("m", 1)[0] + f";{lookup[Style.COLORED]};{r};{g};{b}m" if "38;2" not in cls.style else f"{cls.style.split("38;2;", 1)[0]}38;2;{r};{g};{b}m";
-        cls.value = f"{cls.style}{cls.__val}\033[m";
+        cls = object.__new__(cls);
+        cls.val = _val;
+        cls._style_constructor = cls.closure();
         return cls;
 
-print(String.new("Hello, world!", Style.BOLD | Style.ITALIC, (255, 0, 0)).to_color((255, 255, 0)).value);
+    def set_property(cls, property: Style = None, value: any = None):
+        if(property == None or value == None):
+            raise TypeError("Failed to set property; property or value is invalid");
+        
+        pass;
+
+    @classmethod
+    def new(cls, _val: str = "", style: int | IntFlag = None, color: (int, int, int) | None = None):
+        cls = object.__new__(cls);
+        cls._style_constructor = cls.closure();
+        if not isinstance(_val, str):
+            raise TypeError(f"Expected a string, got {type(_val).__name__}");
+        style = style if style is not None else Style.NULL
+        if(color and not style & Style.COLORED):
+            print("Color specified, but property COLOR is not defined in Style; instantiating with color (255, 255, 255) by default");
+            color = (255, 255, 255);
+        cls.__val = _val;
+        cls.style = cls._style_constructor(style, color);
+        cls.__style = style;
+        cls.value = format_ansi(
+            cls.style,
+            cls.__val
+        );
+        return cls;
+
+    def to_color(cls, color: (int, int, int) = (255, 255, 255)):
+        cls.style = cls._style_constructor(cls.__style | Style.COLORED, color);
+        cls.__style = cls.__style | Style.COLORED;
+        cls.value = format_ansi(
+            cls.style,
+            cls.__val
+        );
+        return cls;
+
+    def bold(cls):
+        cls.__style = cls.__style | Style.BOLD;
+        cls.style = cls._style_constructor(cls.__style);
+        cls.value = format_ansi(
+            cls.style,
+            cls.__val
+        );
+        return cls;
+
+    def italicize(cls):
+        cls.__style = cls.__style | Style.ITALIC;
+        cls.style = cls._style_constructor(cls.__style);
+        cls.value = format_ansi(
+            cls.style,
+            cls.__val
+        );
+        return cls;
+
+print(
+String.new("Hello, world!", 
+None, 
+None
+).to_color(
+    (255, 255, 150)
+).bold().italicize().value
+);
+
+print(
+    String.new("Goodbye, world!",
+    Style.ITALIC | Style.BOLD,
+    None
+    ).to_color(
+        (255, 0, 0)
+    ).italicize().value
+)
