@@ -35,7 +35,7 @@ class Stats:
     SPD: int = None;
     def __init__(self, name, tup):
         base = stats[name];
-        self.HP = base[0] + tup[0];
+        self.HP = base[0] * 4 + tup[0];
         self.CURRHP = self.HP;
         self.ATK = base[1] + tup[1];
         self.DEF = base[2] + tup[2];

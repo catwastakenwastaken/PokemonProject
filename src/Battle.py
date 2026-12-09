@@ -1,4 +1,5 @@
 from dataclasses import dataclass;
+import truths;
 import classes;
 
 # in progress
@@ -7,10 +8,6 @@ def validate(Pok1, Pok2, MoveNumber):
         raise ValueError("Invalid Pokemon parameter passed");
     if(MoveNumber is None or type(MoveNumber) != int or not 1 <= MoveNumber <= 4):
         raise ValueError("Invalid MoveNumber parameter passed");
-    if(Pok1.type.value >= len(truth) or Pok2.type.value >= len(truth)):
-        raise ValueError("Invalid Pokemon type passed");
-    if(Pok1.moves[MoveNumber - 1].type.value >= len(truth)):
-        raise ValueError("Invalid move type passed");
 
 @dataclass
 class MoveBuffer:
@@ -34,7 +31,7 @@ def process_move(Pok1, Pok2, MoveNumber):
     Move = Pok1.moves[MoveNumber - 1];
 
     DamageMultiplier = 1;
-    DamageMultiplier *= truth[Move.type.value][Pok2.type.value];
+    DamageMultiplier *= truths.DamageModifier[Move.type.value][Pok2.type.value];
     DamageMultiplier *= (
         Pok1.stats.ATK / Pok2.stats.DEF if Move.cat == classes.Category.PHYSICAL else
         Pok1.stats.SPATK / Pok2.stats.SPDEF if Move.cat == classes.Category.SPECIAL else
@@ -51,6 +48,6 @@ def turn(Pok1, Pok2, MoveNumber):
         return None;
     
     Pok2.stats.CURRHP = max(Pok2.stats.CURRHP - Damage, 0);
-    log_move(Pok1, Pok2, Pok1.moves[MoveNumber - 1]);
     print(f"{Pok1.name} attacked {Pok2.name} for {Damage} HP!");
     print(f"{Pok2.name} has {Pok2.stats.CURRHP} HP left!");
+    return Pok2.stats.CURRHP;

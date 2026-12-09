@@ -71,8 +71,10 @@ class String:
         if not isinstance(_val, str):
             raise TypeError(f"Expected a string, got {type(_val).__name__}");
         cls = object.__new__(cls);
-        cls.val = _val;
+        cls.__val = _val;
         cls._style_constructor = cls.closure();
+        cls.style = cls._style_constructor(Style.NULL);
+        cls.__style = Style.NULL;
         return cls;
 
     def set_property(cls, property: Style = None, value: any = None):

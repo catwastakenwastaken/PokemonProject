@@ -32,7 +32,7 @@ def resolve_pokemon(Name, **kwargs):
     return classes.Pokemon(Name, PokemonTypes.get(Name),
     classes.Stats(Name, tuple(int(a) for a in kwargs.get("EVs"))),
     MoveTable
-    )
+    );
 
 def load_csv(FilePath):
     Team = []
@@ -43,6 +43,7 @@ def load_csv(FilePath):
             name = tokens[0];
             movenames = tokens[7:];
             Team.append(resolve_pokemon(name, MoveNames=movenames, EVs=tokens[1:7]));
+    return Team;
 
            
 def load_file(FilePath: str = None):
@@ -62,5 +63,6 @@ def load_file(FilePath: str = None):
                 Style.COLORED | Style.BOLD | Style.UNDERLINE,
                 (230, 0, 0)).value
             }");
+        return;
 
 load_file("\"./data/teamA.csv\"");
