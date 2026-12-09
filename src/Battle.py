@@ -1,18 +1,6 @@
 from dataclasses import dataclass;
 import classes;
 
-truth = [
-    [0.5, 0.5, 2, 1, 2, 1, 1, 1, 1],
-    [2, 0.5, 0.5, 1, 1, 1, 1, 1, 1],
-    [0.5, 2, 0.5, 1, 2, 1, 1, 1, 1],
-    [0.5, 1, 2, 0.5, 0, 1, 1, 1, 1],
-    [0.5, 2, 1, 2, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 1, 0, 2, 0.5],
-    [1, 1, 1, 1, 1, 1, 2, 0, 2],
-    [1, 1, 1, 1, 1, 1, 0, 1, 1],
-    [1, 1, 1, 1, 1, 2, 1, 1, 0.5]
-    ];
-
 # in progress
 def validate(Pok1, Pok2, MoveNumber):
     if(not Pok1 or not Pok2 or not isinstance(Pok1, classes.Pokemon) or not isinstance(Pok2, classes.Pokemon)):

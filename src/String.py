@@ -54,10 +54,10 @@ class String:
             FlagTree = Style(_Style);
             Proto = ";".join([lookup[s] for s in Style if s in FlagTree]);
 
-            lsColor = (r, g, b);
             lsStyle = _Style;
 
             if(clflag):
+                lsColor = (r, g, b);
                 return ANSI["Stub1"] + f"{Proto};{r};{g};{b}m";
             else:
                 return ANSI["Stub1"] + f"{Proto}m";
@@ -126,21 +126,3 @@ class String:
             cls.__val
         );
         return cls;
-
-print(
-String.new("Hello, world!", 
-None, 
-None
-).to_color(
-    (255, 255, 150)
-).bold().italicize().value
-);
-
-print(
-    String.new("Goodbye, world!",
-    Style.ITALIC | Style.BOLD,
-    None
-    ).to_color(
-        (255, 0, 0)
-    ).italicize().value
-)
